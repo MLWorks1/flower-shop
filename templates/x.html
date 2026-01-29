@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header شیشه‌ای گل و گیاه</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Vazirmatn", sans-serif;
+            background: #f3fff3;
+        }
+
+        /* ===== HEADER ===== */
+        .hero-header {
+            width: 100%;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6') center/cover;
+            position: relative;
+        }
+
+        .glass-box {
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 380px;
+            color: #004d2a;
+        }
+
+        .glass-box h1 {
+            font-size: 34px;
+            margin: 0 0 15px 0;
+        }
+
+        .glass-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            padding: 14px 32px;
+            background: #008f4c;
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #00b463;
+        }
+
+        .flower-left {
+            height: 260px;
+            width: 260px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #ffffff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="flower-left">🌺 گل و گیاه</div>
+
+        <div class="glass-box">
+            <h1>فروشگاه گل و گیاه</h1>
+            <p>
+                مجموعه‌ای از زیباترین گیاهان آپارتمانی، گل‌های طبیعی و لوازم نگهداری.
+                همین حالا سفارشت را ثبت کن.
+            </p>
+            <a href="#" class="hero-btn">مشاهده محصولات</a>
+        </div>
+    </header>
+
+</body>
+</html>

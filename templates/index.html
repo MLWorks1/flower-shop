@@ -1,0 +1,680 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+    <title>MrGool - نمایش گیاه</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0fff0 0%, #e0f7e9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* دکمه سبد خرید در گوشه */
+        .cart-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #32CD32, #228B22);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(34, 139, 34, 0.4);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 24px;
+        }
+        
+        .cart-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(34, 139, 34, 0.6);
+        }
+        
+        .cart-counter {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff4757;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* کارت اصلی گیاه */
+        .plant-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #f8fff8 0%, #e8f5e9 100%);
+            padding: 28px 20px;
+            border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(0, 100, 0, 0.15);
+            max-width: 420px;
+            width: 100%;
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(50, 205, 50, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        /* دایره‌های دکوراتیو */
+        .decorative-circle-1 {
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(50, 205, 50, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .decorative-circle-2 {
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(34, 139, 34, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        /* لوگو */
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #32CD32, #228B22);
+            border-radius: 50%;
+            position: absolute;
+            top: -40px;
+            right: 20px;
+            box-shadow: 0 8px 25px rgba(34, 139, 34, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        .logo-img {
+            width: 55px;
+            height: 55px;
+        }
+        
+        /* تصویر گیاه */
+        .plant-image-container {
+            margin-top: 50px;
+            margin-bottom: 20px;
+            padding: 8px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+        
+        .plant-image {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+        
+        /* مشخصات گیاه */
+        .plant-details {
+            text-align: center;
+            z-index: 2;
+            width: 100%;
+        }
+        
+        .plant-name {
+            font-size: 26px;
+            margin: 10px 0 18px;
+            color: #1a5f1a;
+            font-weight: 700;
+        }
+        
+        .plant-info {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 18px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(50, 205, 50, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+        
+        .plant-info p {
+            margin-bottom: 12px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .plant-info p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .plant-info strong {
+            color: #228B22;
+        }
+        
+        /* دکمه اضافه به سبد */
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #32CD32, #228B22);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(34, 139, 34, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 10px;
+            z-index: 5;
+            position: relative;
+        }
+        
+        .add-to-cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(34, 139, 34, 0.6);
+        }
+        
+        .add-to-cart-btn:active {
+            transform: translateY(0);
+        }
+        
+        .cart-icon {
+            font-size: 20px;
+        }
+        
+        /* پیام موفقیت */
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #32CD32, #228B22);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 100, 0, 0.3);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            animation: slideInRight 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        /* پنل سبد خرید */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .cart-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e8f5e9;
+        }
+        
+        .cart-title {
+            font-size: 22px;
+            color: #1a5f1a;
+            font-weight: 700;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-cart:hover {
+            color: #228B22;
+        }
+        
+        .empty-cart-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #777;
+            font-size: 18px;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+        
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: #228B22;
+            font-weight: 600;
+        }
+        
+        .remove-item {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e8f5e9;
+            text-align: left;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a5f1a;
+            margin-bottom: 20px;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, #32CD32, #228B22);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(34, 139, 34, 0.4);
+        }
+        
+        /* پیام گیاه یافت نشد */
+        .plant-not-found {
+            color: red;
+            font-size: 18px;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        /* پاسخگویی برای موبایل */
+        @media (max-width: 768px) {
+            .plant-card {
+                max-width: 95%;
+                padding: 20px 15px;
+            }
+            
+            .plant-image {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .cart-button {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .cart-counter {
+                width: 20px;
+                height: 20px;
+                font-size: 12px;
+            }
+            
+            .success-message {
+                top: 80px;
+                right: 10px;
+                left: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- دکمه سبد خرید -->
+    <button class="cart-button" id="cartButton">
+        🛒
+        <span class="cart-counter" id="cartCounter">0</span>
+    </button>
+
+    <!-- کارت اصلی گیاه -->
+    <div class="plant-card">
+        <!-- دایره‌های دکوراتیو -->
+        <div class="decorative-circle-1"></div>
+        <div class="decorative-circle-2"></div>
+
+        <!-- لوگو -->
+        <div class="logo-container">
+            <img src="{% static 'index-removebg-preview (Custom).png' %}" 
+                 alt="logo" class="logo-img">
+        </div>
+
+        <!-- تصویر گیاه -->
+        <div class="plant-image-container">
+            {% if plant.img %}
+                <img src="{{ plant.img.url }}" alt="{{ plant.name }}" class="plant-image">
+            {% else %}
+                <img src="{% static 'images/gol/IMG_20230813_101219.png' %}" 
+                     alt="گیاه بدون تصویر" class="plant-image">
+            {% endif %}
+        </div>
+
+        <!-- مشخصات گیاه -->
+        <div class="plant-details">
+            {% if plant %}
+                <h3 class="plant-name">{{ plant.name }}</h3>
+                <div class="plant-info">
+                    <p><strong>دسته‌بندی:</strong> {{ plant.category }}</p>
+                    <p><strong>حداکثر ارتفاع:</strong> {{ plant.max_height }}</p>
+                    <p><strong>روش تکثیر:</strong> {{ plant.reproduction }}</p>
+                    {% if plant.price %}
+                        <p><strong>قیمت:</strong> {{ plant.price }} تومان</p>
+                    {% else %}
+                        <p><strong>قیمت:</strong> ۵۰,۰۰۰ تومان</p>
+                    {% endif %}
+                </div>
+                
+                <!-- دکمه افزودن به سبد خرید -->
+                <button class="add-to-cart-btn" id="addToCartBtn">
+                    <span class="cart-icon">🛒</span>
+                    افزودن به سبد خرید
+                </button>
+            {% else %}
+                <p class="plant-not-found">گیاه یافت نشد.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- پیام موفقیت -->
+    <div class="success-message" id="successMessage">
+        <span>✅</span>
+        <span>گیاه به سبد خرید اضافه شد!</span>
+    </div>
+
+    <!-- پنل سبد خرید -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2 class="cart-title">سبد خرید شما</h2>
+                <button class="close-cart" id="closeCartBtn">×</button>
+            </div>
+            
+            <div id="cartItemsContainer">
+                <!-- محتوای سبد خرید اینجا نمایش داده می‌شود -->
+                <div class="empty-cart-message" id="emptyCartMessage">
+                    سبد خرید شما خالی است
+                </div>
+            </div>
+            
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>جمع کل:</span>
+                    <span id="cartTotal">0 تومان</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">تکمیل خرید</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // داده‌های نمونه برای گیاه (در حالت واقعی از Django گرفته می‌شوند)
+        const plantData = {
+            id: "{{ plant.id|default:'1' }}",
+            name: "{{ plant.name|default:'گیاه نمونه' }}",
+            category: "{{ plant.category|default:'گیاهان آپارتمانی' }}",
+            max_height: "{{ plant.max_height|default:'50 سانتی‌متر' }}",
+            reproduction: "{{ plant.reproduction|default:'قلمه زدن' }}",
+            price: {{ plant.price|default:50000 }},
+            imgUrl: "{% if plant.img %}{{ plant.img.url }}{% else %}{% static 'images/gol/IMG_20230813_101219.png' %}{% endif %}"
+        };
+
+        // مدیریت سبد خرید
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // به روز رسانی نمایش سبد خرید
+        function updateCartDisplay() {
+            const cartCounter = document.getElementById('cartCounter');
+            cartCounter.textContent = cart.length;
+            
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItemsContainer.innerHTML = '';
+                cartItemsContainer.appendChild(emptyCartMessage);
+                cartTotal.textContent = '0 تومان';
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            
+            // محاسبه جمع کل
+            let total = 0;
+            
+            // ایجاد لیست آیتم‌های سبد خرید
+            let cartItemsHTML = '';
+            cart.forEach((item, index) => {
+                total += item.price;
+                
+                cartItemsHTML += `
+                <div class="cart-item">
+                    <img src="${item.imgUrl}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price.toLocaleString()} تومان</div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${index})">×</button>
+                </div>
+                `;
+            });
+            
+            cartItemsContainer.innerHTML = cartItemsHTML;
+            cartTotal.textContent = total.toLocaleString() + ' تومان';
+            
+            // ذخیره در localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        
+        // افزودن به سبد خرید
+        function addToCart() {
+            // بررسی آیا گیاه قبلاً اضافه شده است
+            const existingItemIndex = cart.findIndex(item => item.id === plantData.id);
+            
+            if (existingItemIndex === -1) {
+                // افزودن گیاه جدید به سبد
+                cart.push({
+                    id: plantData.id,
+                    name: plantData.name,
+                    price: plantData.price,
+                    imgUrl: plantData.imgUrl
+                });
+                
+                // نمایش پیام موفقیت
+                const successMessage = document.getElementById('successMessage');
+                successMessage.style.display = 'flex';
+                
+                // مخفی کردن پیام پس از 3 ثانیه
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+            } else {
+                // اگر قبلاً اضافه شده، پیام متفاوتی نمایش داده شود
+                const successMessage = document.getElementById('successMessage');
+                successMessage.innerHTML = '<span>⚠️</span><span>این گیاه قبلاً به سبد اضافه شده است!</span>';
+                successMessage.style.display = 'flex';
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    // بازنشانی پیام به حالت اولیه
+                    successMessage.innerHTML = '<span>✅</span><span>گیاه به سبد خرید اضافه شد!</span>';
+                }, 3000);
+            }
+            
+            updateCartDisplay();
+        }
+        
+        // حذف از سبد خرید
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+        
+        // باز کردن پنل سبد خرید
+        function openCartPanel() {
+            const cartPanel = document.getElementById('cartPanel');
+            cartPanel.style.display = 'flex';
+        }
+        
+        // بستن پنل سبد خرید
+        function closeCartPanel() {
+            const cartPanel = document.getElementById('cartPanel');
+            cartPanel.style.display = 'none';
+        }
+        
+        // تکمیل خرید
+        function checkout() {
+            if (cart.length === 0) {
+                alert('سبد خرید شما خالی است!');
+                return;
+            }
+            
+            alert(`خرید شما با موفقیت ثبت شد! مبلغ قابل پرداخت: ${document.getElementById('cartTotal').textContent}\n\nسفارش شما به زودی ارسال خواهد شد.`);
+            
+            // خالی کردن سبد خرید پس از تکمیل خرید
+            cart = [];
+            updateCartDisplay();
+            closeCartPanel();
+        }
+        
+        // رویدادها
+        document.addEventListener('DOMContentLoaded', function() {
+            // به روز رسانی نمایش سبد خرید در ابتدا
+            updateCartDisplay();
+            
+            // دکمه افزودن به سبد خرید
+            const addToCartBtn = document.getElementById('addToCartBtn');
+            if (addToCartBtn) {
+                addToCartBtn.addEventListener('click', addToCart);
+            }
+            
+            // دکمه سبد خرید
+            const cartButton = document.getElementById('cartButton');
+            cartButton.addEventListener('click', openCartPanel);
+            
+            // دکمه بستن پنل سبد خرید
+            const closeCartBtn = document.getElementById('closeCartBtn');
+            closeCartBtn.addEventListener('click', closeCartPanel);
+            
+            // دکمه تکمیل خرید
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            checkoutBtn.addEventListener('click', checkout);
+            
+            // بستن پنل با کلیک بیرون از آن
+            const cartPanel = document.getElementById('cartPanel');
+            cartPanel.addEventListener('click', function(event) {
+                if (event.target === cartPanel) {
+                    closeCartPanel();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

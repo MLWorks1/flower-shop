@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>گلستان سبز | فروشگاه گل و گیاه</title>
+    
+    <!-- فونت وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- آیکون‌های فونت‌آوسام -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --light: #f8fdf9;
+            --gray: #6b7280;
+            --light-gray: #e5e7eb;
+            --dark: #1f2937;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', system-ui, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navbar بهبود یافته */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 0.7rem 5%;
+        }
+
+        .logo {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 300px;
+            padding: 0.8rem 3rem 0.8rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 30px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        .search-box button {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-icon:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .mobile-search-btn {
+            display: none;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: var(--secondary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Search Results */
+        .search-results-desktop {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            display: none;
+            z-index: 1000;
+            margin-top: 10px;
+        }
+
+        .search-results-desktop.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .search-result-item:hover {
+            background: var(--light);
+        }
+
+        .search-result-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .search-result-info {
+            flex: 1;
+        }
+
+        .search-result-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .search-result-category {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.3rem;
+        }
+
+        .search-result-price {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--light-gray);
+        }
+
+        /* Mobile Search Overlay */
+        .mobile-search-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .mobile-search-container {
+            background: var(--white);
+            height: 100%;
+            width: 100%;
+            max-width: 500px;
+            margin-right: auto;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .mobile-search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .close-search {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-search-box {
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-search-box input {
+            width: 100%;
+            padding: 1rem 3.5rem 1rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius);
+            background: var(--light);
+        }
+
+        /* Advanced Filters */
+        .advanced-filters {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        .advanced-filters h4 {
+            color: var(--primary-dark);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+
+        .filter-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            background: white;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .filter-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .filter-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .apply-filters, .reset-filters {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.8rem;
+        }
+
+        /* Hero بهبود یافته */
+        .hero {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.85) 0%, rgba(46, 125, 50, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            color: white;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5rem 5% 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, var(--light), transparent);
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            max-width: 750px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--primary-dark);
+            padding: 1.1rem 2.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(27, 94, 32, 0.35);
+            color: var(--white);
+        }
+
+        /* دسته‌بندی‌های بهبود یافته */
+        .category-wrapper {
+            padding: 5rem 5%;
+            background: var(--white);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            height: 350px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+            color: white;
+            padding: 2.5rem 1.5rem 1.5rem;
+        }
+
+        .category-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-count {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* لیست گیاهان بهبود یافته */
+        .plants-wrapper {
+            padding: 5rem 5%;
+            background: var(--light);
+            position: relative;
+        }
+
+        .plants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .plant-card {
+            position: relative;
+            display: block;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        
+        .plant-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .plant-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 2;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--secondary);
+            color: #fff;
+        }
+        
+        .plant-img-container {
+            height: 260px;
+            background: linear-gradient(135deg, #f8fafc, #e5e7eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .plant-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1.5rem;
+            transition: transform 0.5s ease;
+        }
+        
+        .plant-card:hover .plant-img {
+            transform: scale(1.06);
+        }
+        
+        .plant-info {
+            padding: 1.6rem;
+        }
+        
+        .plant-name {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .plant-price {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        
+        .plant-price i {
+            font-size: 0.85rem;
+        }
+        
+        .plant-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .plant-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+        
+        .plant-detail i {
+            width: 18px;
+            color: var(--primary);
+        }
+        
+        .plant-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .wishlist-btn {
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .wishlist-btn:hover {
+            color: #ff4757;
+            transform: scale(1.2);
+        }
+
+        /* باکس پایینی جدید */
+        .features-wrapper {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-box {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .feature-desc {
+            font-size: 1rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Footer بهبود یافته */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--primary-light);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .search-box input {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .search-box input {
+                width: 200px;
+            }
+            
+            .plants-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .desktop-search .search-box {
+                display: none;
+            }
+            
+            .mobile-search-btn {
+                display: block;
+            }
+            
+            .search-results-desktop {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                width: 100%;
+                max-height: calc(100vh - 70px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 70vh;
+                padding: 3rem 5% 6rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .btn {
+                padding: 1rem 2.2rem;
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .mobile-search-container {
+                max-width: 100%;
+            }
+            
+            .search-box input {
+                width: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .plants-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box input {
+                width: 150px;
+                padding: 0.7rem 2.5rem 0.7rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <span>گلستان سبز</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#"><i class="fas fa-home"></i> خانه</a></li>
+            <li><a href="#"><i class="fas fa-seedling"></i> گیاهان آپارتمانی</a></li>
+            <li><a href="#"><i class="fas fa-cactus"></i> کاکتوس و ساکولنت</a></li>
+            <li><a href="#"><i class="fas fa-spa"></i> گل‌های فصلی</a></li>
+            <li><a href="#"><i class="fas fa-shopping-bag"></i> گلدان و لوازم</a></li>
+            <li><a href="#"><i class="fas fa-phone-alt"></i> تماس با ما</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <!-- جستجوی دسکتاپ -->
+            <div class="search-container desktop-search">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="جستجوی گیاه...">
+                    <button id="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-results-desktop" id="desktop-search-results"></div>
+                </div>
+            </div>
+            
+            <!-- دکمه جستجوی موبایل -->
+            <div class="mobile-search-btn nav-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="nav-icon cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">۰</span>
+            </div>
+            <div class="nav-icon">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- پنل جستجوی موبایل -->
+    <div class="mobile-search-overlay" id="mobile-search-overlay">
+        <div class="mobile-search-container">
+            <div class="mobile-search-header">
+                <h3>جستجوی محصولات</h3>
+                <button class="close-search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-box mobile-search-box">
+                <input type="text" id="mobile-search-input" placeholder="چه گیاهی می‌خواهید؟">
+                <button id="mobile-search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="advanced-filters">
+                <h4>فیلترهای پیشرفته</h4>
+                
+                <div class="filter-group">
+                    <label for="category-filter">دسته‌بندی:</label>
+                    <select id="category-filter">
+                        <option value="">همه دسته‌بندی‌ها</option>
+                        <option value="گیاهان زینتی">گیاهان زینتی</option>
+                        <option value="کاکتوس و ساکولنت">کاکتوس و ساکولنت</option>
+                        <option value="گل‌های آپارتمانی">گل‌های آپارتمانی</option>
+                        <option value="کلکسیونی">کلکسیونی</option>
+                        <option value="آپارتمانی">آپارتمانی</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="price-range">محدوده قیمت:</label>
+                    <select id="price-range">
+                        <option value="">همه قیمت‌ها</option>
+                        <option value="0-100000">زیر ۱۰۰ هزار تومان</option>
+                        <option value="100000-300000">۱۰۰ تا ۳۰۰ هزار تومان</option>
+                        <option value="300000-500000">۳۰۰ تا ۵۰۰ هزار تومان</option>
+                        <option value="500000-">بالای ۵۰۰ هزار تومان</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="in-stock" checked>
+                        <label for="in-stock">فقط محصولات موجود</label>
+                    </div>
+                </div>
+                
+                <button class="btn apply-filters">اعمال فیلترها</button>
+                <button class="btn-outline reset-filters">پاک کردن فیلترها</button>
+            </div>
+            
+            <div class="search-results-mobile" id="search-results-mobile"></div>
+        </div>
+    </div>
+
+    <!-- Hero / Header -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>به گلستان سبز خوش آمدید</h1>
+            <p>تازه‌ترین و زیباترین گیاهان آپارتمانی با ارسال سریع به سراسر کشور</p>
+            <a href="#" class="btn">
+                <span>مشاهده همه محصولات</span>
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- دسته‌بندی‌ها -->
+    <section class="category-wrapper">
+        <div class="section-header">
+            <h2 class="section-title">دسته‌بندی محصولات</h2>
+            <p class="section-subtitle">از میان بهترین دسته‌بندی‌های گل و گیاه انتخاب کنید</p>
+        </div>
+        
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="{% static 'images/gol/zinet.png' %}" alt="گیاهان زینتی">
+                <div class="category-overlay">
+                    <div class="category-name">گیاهان زینتی</div>
+                    <div class="category-count">۴۵ محصول</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="{% static 'images/gol/kak.png' %}" alt="کاکتوس و ساکولنت">
+                <div class="category-overlay">
+                    <div class="category-name">کاکتوس و ساکولنت</div>
+                    <div class="category-count">۳۲ محصول</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="{% static 'images/gol/gol.png' %}" alt="گل‌های آپارتمانی">
+                <div class="category-overlay">
+                    <div class="category-name">گل‌های آپارتمانی</div>
+                    <div class="category-count">۶۷ محصول</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="{% static 'images/gol/Vases.png' %}" alt="گلدان و لوازم">
+                <div class="category-overlay">
+                    <div class="category-name">گلدان و لوازم جانبی</div>
+                    <div class="category-count">۲۸ محصول</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- لیست گیاهان -->
+    <section class="plants-wrapper">
+        <div class="section-header">
+            <h2 class="section-title">محصولات پرفروش</h2>
+            <p class="section-subtitle">محبوب‌ترین گیاهان آپارتمانی نزد مشتریان</p>
+        </div>
+
+        <div class="plants-grid">
+            {% for plant in plant_fields %}
+                <a href="{% url 'plant-detail' plant.id %}" class="plant-card">
+                    {% if plant.category == "کلکسیونی" %}
+                        <div class="plant-badge">نایاب</div>
+                    {% elif plant.category == "آپارتمانی" %}
+                        <div class="plant-badge">پرفروش</div>
+                    {% endif %}
+                    
+                    <div class="plant-img-container">
+                        <img
+                            src="{% if plant.img %}{{ plant.img.url }}{% else %}{% static 'images/gol/IMG_20230813_101219.png' %}{% endif %}"
+                            alt="{{ plant.name }}"
+                            class="plant-img">
+                    </div>
+                    
+                    <div class="plant-info">
+                        <div class="plant-name">
+                            <span>{{ plant.name|default:"گیاه بدون نام"|truncatechars:20 }}</span>
+                            {% if plant.price %}
+                                <div class="plant-price">
+                                    <i class="fas fa-tag"></i>
+                                    {{ plant.price|floatformat:0 }} تومان
+                                </div>
+                            {% else %}
+                                <div class="plant-price">تماس بگیرید</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="plant-details">
+                            <div class="plant-detail">
+                                <i class="fas fa-layer-group"></i>
+                                <span>دسته‌بندی: {{ plant.category|default:"ندارد" }}</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-ruler-vertical"></i>
+                                <span>حداکثر ارتفاع: {{ plant.max_height|default:"ندارد" }}</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-seedling"></i>
+                                <span>تکثیر: {{ plant.reproduction|default:"ندارد"|truncatechars:25 }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="plant-actions">
+                            <a href="{% url 'plant-detail' plant.id %}" class="btn-outline">
+                                <i class="fas fa-eye"></i>
+                                مشاهده جزئیات
+                            </a>
+                            <button class="wishlist-btn" type="button">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </a>
+            {% empty %}
+                <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--white); border-radius: var(--radius);">
+                    <i class="fas fa-seedling" style="font-size: 4rem; color: var(--light-gray); margin-bottom: 1.5rem;"></i>
+                    <h3 style="color: var(--gray); margin-bottom: 1rem;">فعلاً محصولی برای نمایش وجود ندارد</h3>
+                    <p style="color: var(--gray);">به زودی گیاهان جدید اضافه خواهند شد</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- باکس پایینی جدید (ویژگی‌ها) -->
+    <section class="features-wrapper">
+        <div class="section-header">
+            <h2 class="section-title">چرا گلستان سبز؟</h2>
+            <p class="section-subtitle">ما بهترین تجربه خرید گل و گیاه را برای شما فراهم می‌کنیم</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3 class="feature-title">ارسال رایگان</h3>
+                <p class="feature-desc">برای خریدهای بالای ۳۰۰ هزار تومان، ارسال رایگان به سراسر کشور</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3 class="feature-title">گیاهان سالم</h3>
+                <p class="feature-desc">کلیه گیاهان با سلامت کامل و گواهی بهداشت ارسال می‌شوند</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">پشتیبانی ۲۴ ساعته</h3>
+                <p class="feature-desc">پشتیبانی تلفنی و آنلاین برای پاسخگویی به سوالات شما</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3 class="feature-title">ضمانت بازگشت</h3>
+                <p class="feature-desc">در صورت عدم رضایت، تا ۷ روز امکان بازگشت محصول وجود دارد</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>گلستان سبز</h3>
+                <p style="color: #d1d5db; line-height: 1.8; margin-bottom: 1.5rem;">فروشگاه تخصصی گل و گیاه آپارتمانی با بیش از ۱۰ سال سابقه در ارائه بهترین محصولات</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>دسترسی سریع</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> صفحه اصلی</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> محصولات جدید</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> گیاهان زینتی</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> کاکتوس و ساکولنت</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> تماس با ما</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>خدمات مشتریان</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> راهنمای خرید</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> نحوه ارسال</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> پرسش‌های متداول</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> شرایط بازگشت</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> حریم خصوصی</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>تماس با ما</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i>کرج نظرایاد </a></li>
+                    <li><a href="tel:+9050597456"><i class="fas fa-phone"></i> 09050597456/a></li>
+                    <li><a href="mailto:info@golestanesabz.ir"><i class="fas fa-envelope"></i> developerjs1381@gmail.com</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> ساعت کاری: ۹ صبح تا ۹ شب</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>کلیه حقوق مادی و معنوی این سایت متعلق به فروشگاه گلستان سبز می‌باشد © ۱۴۰۴–۱۴۰۵</p>
+            <p>طراحی و توسعه توسط ابوالفضل</p>
+        </div>
+    </footer>
+
+    <!-- انتقال داده‌های Django به JavaScript -->
+    <script>
+        const plantsData = [
+            {% for plant in plant_fields %}
+            {
+                id: {{ plant.id }},
+                name: "{{ plant.name|default:'گیاه بدون نام'|escapejs }}",
+                category: "{{ plant.category|default:'ندارد'|escapejs }}",
+                price: {% if plant.price %}{{ plant.price }}{% else %}0{% endif %},
+                img: "{% if plant.img %}{{ plant.img.url }}{% else %}{% static 'images/gol/IMG_20230813_101219.png' %}{% endif %}",
+                max_height: "{{ plant.max_height|default:'ندارد'|escapejs }}",
+                reproduction: "{{ plant.reproduction|default:'ندارد'|escapejs }}",
+                url: "{% url 'plant-detail' plant.id %}",
+                has_price: {% if plant.price %}true{% else %}false{% endif %}
+            }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ];
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // متغیرهای جستجو
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+            const desktopResults = document.getElementById('desktop-search-results');
+            const mobileSearchBtn = document.querySelector('.mobile-search-btn');
+            const mobileSearchOverlay = document.getElementById('mobile-search-overlay');
+            const closeSearchBtn = document.querySelector('.close-search');
+            const mobileSearchInput = document.getElementById('mobile-search-input');
+            const mobileSearchBtnEl = document.getElementById('mobile-search-btn');
+            const categoryFilter = document.getElementById('category-filter');
+            const priceRange = document.getElementById('price-range');
+            const inStockCheckbox = document.getElementById('in-stock');
+            const applyFiltersBtn = document.querySelector('.apply-filters');
+            const resetFiltersBtn = document.querySelector('.reset-filters');
+            const searchResultsMobile = document.getElementById('search-results-mobile');
+            
+            // تابع جستجوی گیاهان
+            function searchPlants(query = '', category = '', priceRangeVal = '', inStock = true) {
+                return plantsData.filter(plant => {
+                    // تطبیق متن جستجو
+                    let matchesQuery = true;
+                    if (query.trim()) {
+                        const searchTerm = query.trim().toLowerCase();
+                        matchesQuery = 
+                            plant.name.toLowerCase().includes(searchTerm) ||
+                            plant.category.toLowerCase().includes(searchTerm) ||
+                            plant.reproduction.toLowerCase().includes(searchTerm);
+                    }
+                    
+                    // تطبیق دسته‌بندی
+                    let matchesCategory = true;
+                    if (category) {
+                        matchesCategory = plant.category === category;
+                    }
+                    
+                    // تطبیق محدوده قیمت
+                    let matchesPrice = true;
+                    if (priceRangeVal) {
+                        const [minStr, maxStr] = priceRangeVal.split('-');
+                        const min = minStr === '' ? 0 : parseInt(minStr);
+                        const max = maxStr === '' ? Infinity : parseInt(maxStr);
+                        
+                        matchesPrice = plant.price >= min && plant.price <= max;
+                    }
+                    
+                    // تطبیق موجودی
+                    let matchesStock = true;
+                    if (inStock) {
+                        matchesStock = plant.has_price;
+                    }
+                    
+                    return matchesQuery && matchesCategory && matchesPrice && matchesStock;
+                });
+            }
+            
+            // نمایش نتایج در دسکتاپ
+            function displayDesktopResults(results) {
+                if (results.length === 0) {
+                    desktopResults.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-search"></i>
+                            <h3>نتیجه‌ای یافت نشد</h3>
+                            <p>سعی کنید عبارت جستجو را تغییر دهید</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                results.slice(0, 5).forEach(plant => {
+                    const priceText = plant.has_price ? `${plant.price.toLocaleString()} تومان` : 'تماس بگیرید';
+                    
+                    html += `
+                        <a href="${plant.url}" class="search-result-item">
+                            <img src="${plant.img}" alt="${plant.name}" class="search-result-img">
+                            <div class="search-result-info">
+                                <div class="search-result-name">${plant.name}</div>
+                                <div class="search-result-category">${plant.category}</div>
+                                <div class="search-result-price">${priceText}</div>
+                            </div>
+                        </a>
+                    `;
+                });
+                
+                if (results.length > 5) {
+                    html += `
+                        <div style="text-align: center; padding: 1rem; border-top: 1px solid var(--light-gray);">
+                            <a href="#" class="view-all-results" style="color: var(--primary); text-decoration: none; font-weight: 600;">
+                                مشاهده ${results.length - 5} نتیجه دیگر
+                            </a>
+                        </div>
+                    `;
+                }
+                
+                desktopResults.innerHTML = html;
+            }
+            
+            // نمایش نتایج در موبایل
+            function displayMobileResults(results) {
+                if (results.length === 0) {
+                    searchResultsMobile.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-search"></i>
+                            <h3>نتیجه‌ای یافت نشد</h3>
+                            <p>سعی کنید فیلترهای جستجو را تغییر دهید</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                results.forEach(plant => {
+                    const priceText = plant.has_price ? `${plant.price.toLocaleString()} تومان` : 'تماس بگیرید';
+                    
+                    html += `
+                        <a href="${plant.url}" class="search-result-item">
+                            <img src="${plant.img}" alt="${plant.name}" class="search-result-img">
+                            <div class="search-result-info">
+                                <div class="search-result-name">${plant.name}</div>
+                                <div class="search-result-category">${plant.category}</div>
+                                <div class="search-result-price">${priceText}</div>
+                            </div>
+                        </a>
+                    `;
+                });
+                
+                searchResultsMobile.innerHTML = html;
+            }
+            
+            // فیلتر کردن نمایش گیاهان در صفحه اصلی
+            function filterPlantsOnPage(results) {
+                const plantCards = document.querySelectorAll('.plant-card');
+                
+                // اگر هیچ نتیجه‌ای نیست، همه را مخفی کن
+                if (results.length === 0) {
+                    plantCards.forEach(card => {
+                        card.style.display = 'none';
+                    });
+                    
+                    // نمایش پیام عدم یافتن نتیجه
+                    const plantsGrid = document.querySelector('.plants-grid');
+                    if (!document.querySelector('.no-results-message')) {
+                        const noResultsMsg = document.createElement('div');
+                        noResultsMsg.className = 'no-results-message';
+                        noResultsMsg.style.gridColumn = '1 / -1';
+                        noResultsMsg.style.textAlign = 'center';
+                        noResultsMsg.style.padding = '3rem';
+                        noResultsMsg.style.background = 'var(--white)';
+                        noResultsMsg.style.borderRadius = 'var(--radius)';
+                        noResultsMsg.innerHTML = `
+                            <i class="fas fa-search" style="font-size: 4rem; color: var(--light-gray); margin-bottom: 1.5rem;"></i>
+                            <h3 style="color: var(--gray); margin-bottom: 1rem;">هیچ گیاهی با مشخصات مورد نظر یافت نشد</h3>
+                            <p style="color: var(--gray);">سعی کنید عبارت جستجو یا فیلترها را تغییر دهید</p>
+                            <button class="btn reset-search-btn" style="margin-top: 1.5rem;">
+                                <i class="fas fa-times"></i>
+                                حذف فیلتر جستجو
+                            </button>
+                        `;
+                        plantsGrid.appendChild(noResultsMsg);
+                        
+                        // اضافه کردن event listener برای دکمه ریست
+                        document.querySelector('.reset-search-btn').addEventListener('click', resetSearch);
+                    }
+                    return;
+                }
+                
+                // حذف پیام عدم یافتن نتیجه اگر وجود دارد
+                const noResultsMsg = document.querySelector('.no-results-message');
+                if (noResultsMsg) {
+                    noResultsMsg.remove();
+                }
+                
+                // نمایش گیاهان منطبق
+                const resultIds = results.map(r => r.id);
+                plantCards.forEach(card => {
+                    const plantId = parseInt(card.href.split('/').filter(part => part).pop());
+                    if (resultIds.includes(plantId)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            // ریست کردن جستجو
+            function resetSearch() {
+                if (searchInput) searchInput.value = '';
+                if (mobileSearchInput) mobileSearchInput.value = '';
+                if (categoryFilter) categoryFilter.value = '';
+                if (priceRange) priceRange.value = '';
+                if (inStockCheckbox) inStockCheckbox.checked = true;
+                
+                desktopResults.classList.remove('active');
+                desktopResults.innerHTML = '';
+                
+                if (searchResultsMobile) {
+                    searchResultsMobile.innerHTML = '';
+                }
+                
+                // نمایش همه گیاهان
+                const plantCards = document.querySelectorAll('.plant-card');
+                plantCards.forEach(card => {
+                    card.style.display = 'block';
+                });
+                
+                // حذف پیام عدم یافتن نتیجه
+                const noResultsMsg = document.querySelector('.no-results-message');
+                if (noResultsMsg) {
+                    noResultsMsg.remove();
+                }
+                
+                // بستن پنل موبایل
+                if (mobileSearchOverlay) {
+                    mobileSearchOverlay.style.display = 'none';
+                }
+            }
+            
+            // Event Listeners برای جستجوی دسکتاپ
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.trim();
+                    if (query.length > 1) {
+                        const results = searchPlants(query);
+                        displayDesktopResults(results);
+                        desktopResults.classList.add('active');
+                    } else {
+                        desktopResults.classList.remove('active');
+                        desktopResults.innerHTML = '';
+                    }
+                });
+                
+                searchInput.addEventListener('focus', function() {
+                    if (this.value.trim().length > 1) {
+                        desktopResults.classList.add('active');
+                    }
+                });
+                
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !desktopResults.contains(e.target)) {
+                        desktopResults.classList.remove('active');
+                    }
+                });
+                
+                searchBtn.addEventListener('click', function() {
+                    const query = searchInput.value.trim();
+                    if (query) {
+                        const results = searchPlants(query);
+                        filterPlantsOnPage(results);
+                        desktopResults.classList.remove('active');
+                    }
+                });
+                
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const query = this.value.trim();
+                        if (query) {
+                            const results = searchPlants(query);
+                            filterPlantsOnPage(results);
+                            desktopResults.classList.remove('active');
+                        }
+                    }
+                });
+            }
+            
+            // Event Listeners برای جستجوی موبایل
+            if (mobileSearchBtn) {
+                mobileSearchBtn.addEventListener('click', function() {
+                    mobileSearchOverlay.style.display = 'block';
+                    setTimeout(() => {
+                        mobileSearchInput.focus();
+                    }, 100);
+                });
+                
+                closeSearchBtn.addEventListener('click', function() {
+                    mobileSearchOverlay.style.display = 'none';
+                });
+                
+                mobileSearchBtnEl.addEventListener('click', performMobileSearch);
+                applyFiltersBtn.addEventListener('click', performMobileSearch);
+                resetFiltersBtn.addEventListener('click', resetSearch);
+                
+                mobileSearchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performMobileSearch();
+                    }
+                });
+                
+                mobileSearchOverlay.addEventListener('click', function(e) {
+                    if (e.target === mobileSearchOverlay) {
+                        mobileSearchOverlay.style.display = 'none';
+                    }
+                });
+                
+                function performMobileSearch() {
+                    const query = mobileSearchInput.value.trim();
+                    const category = categoryFilter.value;
+                    const priceRangeVal = priceRange.value;
+                    const inStock = inStockCheckbox.checked;
+                    
+                    const results = searchPlants(query, category, priceRangeVal, inStock);
+                    displayMobileResults(results);
+                }
+            }
+            
+            // مشاهده همه نتایج
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('view-all-results')) {
+                    e.preventDefault();
+                    const query = searchInput.value.trim();
+                    const category = categoryFilter.value;
+                    const priceRangeVal = priceRange.value;
+                    const inStock = inStockCheckbox.checked;
+                    
+                    const results = searchPlants(query, category, priceRangeVal, inStock);
+                    filterPlantsOnPage(results);
+                    desktopResults.classList.remove('active');
+                    mobileSearchOverlay.style.display = 'none';
+                }
+            });
+            
+            // تغییر نوار ناوبری هنگام اسکرول
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // انیمیشن برای کارت‌ها هنگام لود صفحه
+            const cards = document.querySelectorAll('.plant-card, .category-card, .feature-box');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // تغییر آیکون قلب در دکمه علاقه‌مندی‌ها
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.style.color = '#ff4757';
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.style.color = '';
+                    }
+                });
+            });
+            
+            // بستن نتایج جستجو با کلیک خارج
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.search-box') && !event.target.closest('.search-results-desktop')) {
+                    desktopResults.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت گیاه مجلل</title>
+    <style>
+        /* تعریف تم رنگی و فونت */
+        :root {
+            --bg-dark: #0f1710;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --accent-gold: #d4af37;
+            --soft-green: #4ade80;
+            --text-light: #f1f5f9;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top right, #1a3c22, #0f1710);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-light);
+        }
+
+        /* باکس اصلی فرم */
+        .main-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        .glass-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header-section h2 {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .header-section p {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        /* استایل فیلدها */
+        .input-wrapper {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #bbb;
+            padding-right: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+            transform: scale(1.02);
+        }
+
+        /* استایل مخصوص فیلد قیمت */
+        .price-wrapper {
+            position: relative;
+        }
+        
+        .price-wrapper::after {
+            content: "تومان";
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* شخصی‌سازی آپلود فایل */
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 10px;
+            color: var(--accent-gold);
+            cursor: pointer;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: var(--accent-gold);
+            color: #000;
+        }
+
+        /* دکمه ثبت نهایی */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #c5a059 0%, #d4af37 100%);
+            border: none;
+            border-radius: 15px;
+            color: #0f1710;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+            filter: brightness(1.1);
+        }
+
+        /* دکوراسیون پس‌زمینه */
+        .blob {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--soft-green);
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob" style="top: 10%; left: 10%;"></div>
+    <div class="blob" style="bottom: 10%; right: 10%;"></div>
+
+    <div class="main-container">
+        <div class="glass-box">
+            <div class="header-section">
+                <h2>افزودن به گلخانه</h2>
+                <p>جزئیات گیاه گران‌بهای خود را وارد کنید</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="input-wrapper">
+                    <label>نام گیاه</label>
+                    <input type="text" name="name" placeholder="مثلاً: برگ انجیری ابلق" required>
+                </div>
+
+                <div class="input-wrapper">
+                    <label>تصویر شناسنامه گیاه</label>
+                    <input type="file" name="img">
+                </div>
+
+                <div class="input-wrapper">
+                    <label>دسته‌بندی</label>
+                    <input type="text" name="category" placeholder="کلکسیونی / آپارتمانی">
+                </div>
+
+                <div class="input-wrapper">
+                    <label>حداکثر ارتفاع (سانتی‌متر)</label>
+                    <input type="text" name="max_height" placeholder="150cm">
+                </div>
+
+                <div class="input-wrapper">
+                    <label>روش تکثیر</label>
+                    <input type="text" name="reproduction" placeholder="ریشه هوایی / پاجوش">
+                </div>
+
+                <!-- فیلد جدید قیمت -->
+                <div class="input-wrapper price-wrapper">
+                    <label>قیمت (تومان)</label>
+                    <input type="number" name="price" placeholder="مثلاً: 1250000" step="1000" min="0">
+                </div>
+
+                <button type="submit" class="submit-btn">ثبت در دیتابیس لوکس</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
